@@ -113,30 +113,106 @@
             <p style="color: var(--muted); margin-top: 10px;">Selecciona una opción del menú para gestionar tu sitio.</p>
         </div>
 
-        <!-- VISTA: CLUB VIP (CON TABLA DE RECURSOS) -->
-        <div class="panel" id="view-vip" hidden>
-            <div class="panel-header"><h3>Agregar Recurso al Club VIP</h3></div>
-            <form id="vipForm">
-                <div class="form-group"><label>Título</label><input name="title" required></div>
-                <div class="form-group"><label>Descripción</label><textarea name="description" rows="2" required></textarea></div>
-                <div class="form-group">
-                    <label>Tipo</label>
-                    <select name="type"><option value="free">Gratis</option><option value="vip">VIP</option></select>
-                </div>
-                <div class="form-group"><label>Código HTML</label><textarea name="code_content" rows="3"></textarea></div>
-                <div class="form-group"><label>Código CSS</label><textarea name="code_css" rows="3"></textarea></div>
-                <div class="form-group"><label>Código JS</label><textarea name="code_js" rows="3"></textarea></div>
-                <button type="submit" class="btn-add">Guardar Recurso</button>
-            </form>
+      
+<!-- VISTA: CLUB VIP (CON TABLA DE RECURSOS) -->
+<div class="panel" id="view-vip" hidden>
+    <div class="panel-header">
+        <h3>Agregar Recurso al Club VIP</h3>
+    </div>
 
-            <div class="panel-header" style="margin-top: 40px; border-top: 1px solid var(--border); padding-top: 20px;">
-                <h3>Recursos Publicados</h3>
-            </div>
-            <table>
-                <thead><tr><th>Recurso</th><th>Tipo</th><th>Acciones</th></tr></thead>
-                <tbody id="vipTableBody"></tbody>
-            </table>
+    <form id="vipForm">
+        <div class="form-group">
+            <label>Título</label>
+            <input name="title" required>
         </div>
+
+        <div class="form-group">
+            <label>Descripción</label>
+            <textarea name="description" rows="2" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Tipo</label>
+            <select name="type">
+                <option value="free">Gratis</option>
+                <option value="vip">VIP</option>
+            </select>
+        </div>
+
+        <!-- CÓDIGO ORIGINAL DEL RECURSO -->
+        <div class="form-group">
+            <label>Código HTML</label>
+            <textarea name="code_content" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Código CSS</label>
+            <textarea name="code_css" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Código JS</label>
+            <textarea name="code_js" rows="3"></textarea>
+        </div>
+
+        <!-- DEMOSTRACIÓN PÚBLICA DEL RECURSO -->
+        <details class="vip-preview-editor">
+            <summary>Configurar demostración pública</summary>
+
+            <p class="form-hint">
+                Esta versión será visible para los visitantes del Club VIP.
+                No introduzcas aquí el código privado completo del recurso.
+            </p>
+
+            <div class="form-group">
+                <label>HTML de demostración</label>
+                <textarea
+                    name="preview_html"
+                    rows="6"
+                    placeholder="Introduce el HTML de la demostración pública..."
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>CSS de demostración</label>
+                <textarea
+                    name="preview_css"
+                    rows="6"
+                    placeholder="Introduce los estilos de la demostración..."
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>JavaScript de demostración (opcional)</label>
+                <textarea
+                    name="preview_js"
+                    rows="4"
+                    placeholder="Introduce las interacciones de la demostración..."
+                ></textarea>
+            </div>
+        </details>
+
+        <button type="submit" class="btn-add">
+            Guardar Recurso
+        </button>
+    </form>
+
+    <div class="panel-header" style="margin-top: 40px; border-top: 1px solid var(--border); padding-top: 20px;">
+        <h3>Recursos Publicados</h3>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Tipo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="vipTableBody"></tbody>
+    </table>
+</div>
+
 
         <!-- VISTA: TIENDA -->
         <div class="panel" id="view-products" hidden>
