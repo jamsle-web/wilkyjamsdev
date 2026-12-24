@@ -278,7 +278,7 @@ const translations = {
         "lang.fr": "Français",
         "lang.pt": "Português",
         "page.title.home": "Wilkyjams Dev · Experiencias Digitales",
-        "page.title.about": "Wilkyjams Dev · Sobre mí",
+        "page.title.about": "Wilkyjams Dev · Sobre el estudio",
         "page.title.services": "Wilkyjams Dev · Servicios",
         "page.title.contact": "Wilkyjams Dev · Contacto",
         "page.title.store": "Wilkyjams Dev · Tienda",
