@@ -522,14 +522,19 @@ footer { padding: 60px 0 30px; border-top: 1px solid var(--glass-border); text-a
     --brand-green-glow: rgba(35, 83, 71, 0.24);
 }
 
-/* HERO: iluminación ambiental sutil, sin añadir capas ni modificar el layout */
+/* HERO: iluminación ambiental verde premium */
 .glass-hero {
     background-image:
         radial-gradient(
-            ellipse at 78% 28%,
-            rgba(35, 83, 71, 0.22) 0%,
-            rgba(35, 83, 71, 0.09) 34%,
-            transparent 68%
+            ellipse at 82% 22%,
+            rgba(35, 83, 71, 0.30) 0%,
+            rgba(35, 83, 71, 0.12) 38%,
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse at 12% 90%,
+            rgba(35, 83, 71, 0.14) 0%,
+            transparent 55%
         );
 }
 
