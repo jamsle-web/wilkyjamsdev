@@ -156,7 +156,7 @@ const translations = {
         "aboutpage.hero_title_highlight": "marcas que quieren avanzar",
         "aboutpage.hero_title": "Detrás de cada diseño hay una historia",
         "aboutpage.hero_desc": "Wilkyjams Dev es un estudio digital independiente especializado en desarrollo web, diseño UI/UX y marketing digital. Creamos experiencias digitales funcionales, cuidadas y alineadas con los objetivos de cada marca.",
-        "aboutpage.bio_title": "Del Caribe al mundo digital",
+        "aboutpage.bio_title": "Un estudio digital independiente",
         "aboutpage.values_label": "Cómo trabajo",
         "aboutpage.values_title": "Los valores detrás de cada proyecto",
         "aboutpage.timeline_label": "Trayectoria",
