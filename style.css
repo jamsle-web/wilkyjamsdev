@@ -498,3 +498,227 @@ footer { padding: 60px 0 30px; border-top: 1px solid var(--glass-border); text-a
         display: block !important;
     }
 }
+
+
+/* ==========================================================================
+   WILKYJAMS DEV — FOREST GREEN ACCENTS
+   Integración visual segura: conserva la estructura y los estilos existentes.
+   ========================================================================== */
+
+:root {
+    --brand-green: #235347;
+    --brand-green-sage: #8EB69B;
+    --brand-green-pale: #DAF1DE;
+    --brand-green-border: rgba(142, 182, 155, 0.34);
+    --brand-green-glow: rgba(35, 83, 71, 0.24);
+}
+
+/* HERO: iluminación ambiental sutil, sin añadir capas ni modificar el layout */
+.glass-hero {
+    background-image:
+        radial-gradient(
+            ellipse at 78% 28%,
+            rgba(35, 83, 71, 0.22) 0%,
+            rgba(35, 83, 71, 0.09) 34%,
+            transparent 68%
+        );
+}
+
+.hero-content .subtitle {
+    border-color: rgba(142, 182, 155, 0.24);
+}
+
+.highlight {
+    background-image: linear-gradient(
+        135deg,
+        var(--brand-green-sage),
+        var(--brand-green-pale)
+    );
+}
+
+/* BOTÓN PRINCIPAL: mantiene el fondo blanco; incorpora glow verde al hover */
+.btn-primary {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    box-shadow:
+        0 0 24px rgba(35, 83, 71, 0.32),
+        0 0 48px rgba(142, 182, 155, 0.12);
+    transform: translateY(-2px);
+}
+
+/* BOTÓN SECUNDARIO */
+.btn-secondary:hover {
+    border-color: rgba(142, 182, 155, 0.62);
+    background: rgba(35, 83, 71, 0.18);
+    box-shadow: 0 0 22px rgba(35, 83, 71, 0.18);
+}
+
+/* NAVEGACIÓN */
+.nav-links a:hover {
+    color: var(--brand-green-sage);
+}
+
+.nav-links a.active {
+    border-color: rgba(142, 182, 155, 0.30);
+    background: rgba(35, 83, 71, 0.16);
+}
+
+.cart-btn:hover,
+.lang-toggle:hover {
+    border-color: var(--brand-green-sage);
+    box-shadow: 0 0 16px rgba(35, 83, 71, 0.20);
+}
+
+/* TARJETAS: hover verde discreto */
+.pricing-card:hover,
+.store-card:hover,
+.value-card:hover,
+.channel-card:hover,
+.cert-item:hover {
+    border-color: rgba(142, 182, 155, 0.48);
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.30),
+        0 0 24px rgba(35, 83, 71, 0.12);
+}
+
+/* PLAN DESTACADO */
+.pricing-card.featured {
+    border-color: rgba(142, 182, 155, 0.42);
+    box-shadow:
+        0 30px 80px rgba(35, 83, 71, 0.18),
+        inset 0 0 24px rgba(35, 83, 71, 0.06);
+}
+
+.plan-price {
+    color: var(--brand-green-sage);
+}
+
+.badge-popular {
+    background: linear-gradient(
+        135deg,
+        var(--brand-green-sage),
+        var(--brand-green-pale)
+    );
+}
+
+/* TIENDA Y ACCIONES */
+.store-card:hover {
+    border-color: rgba(142, 182, 155, 0.48);
+}
+
+.store-cat {
+    color: var(--brand-green-pale);
+    border-color: rgba(142, 182, 155, 0.30);
+}
+
+.btn-add-cart {
+    background: linear-gradient(
+        135deg,
+        var(--brand-green-sage),
+        var(--brand-green-pale)
+    );
+    color: #07110E;
+}
+
+.btn-add-cart:hover {
+    box-shadow: 0 8px 24px rgba(35, 83, 71, 0.28);
+}
+
+.btn-details:hover {
+    border-color: var(--brand-green-border);
+    background: rgba(35, 83, 71, 0.14);
+}
+
+/* FORMULARIOS */
+.contact-form input:focus,
+.contact-form textarea:focus,
+.store-search-wrap input:focus {
+    border-color: rgba(142, 182, 155, 0.62);
+    box-shadow: 0 0 0 3px rgba(35, 83, 71, 0.14);
+}
+
+/* CONTACTO Y REDES */
+.contact-item i {
+    color: var(--brand-green-sage);
+    background: rgba(35, 83, 71, 0.18);
+}
+
+.social-links a:hover {
+    background: linear-gradient(
+        135deg,
+        var(--brand-green-sage),
+        var(--brand-green-pale)
+    );
+    color: #07110E;
+    box-shadow: 0 6px 20px rgba(35, 83, 71, 0.24);
+}
+
+/* BOTONES DE CHECKOUT */
+.btn-airtm:hover {
+    box-shadow: 0 0 28px rgba(35, 83, 71, 0.28);
+}
+
+.btn-whatsapp-checkout:hover {
+    border-color: rgba(142, 182, 155, 0.48);
+    background: rgba(35, 83, 71, 0.14);
+}
+
+/* ELEMENTOS AUXILIARES */
+.timeline::before {
+    background: linear-gradient(
+        180deg,
+        var(--brand-green-sage),
+        rgba(35, 83, 71, 0.22)
+    );
+}
+
+.timeline-item::before {
+    background: var(--brand-green-sage);
+    box-shadow: 0 0 0 4px rgba(35, 83, 71, 0.20);
+}
+
+.timeline-date,
+.footer-grid ul a:hover,
+.modal-icon {
+    color: var(--brand-green-sage);
+}
+
+/* Accesibilidad: foco visible para teclado */
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-add-cart:focus-visible,
+.btn-details:focus-visible,
+.cart-btn:focus-visible,
+.lang-toggle:focus-visible {
+    outline: 2px solid var(--brand-green-sage);
+    outline-offset: 3px;
+}
+
+/* Respeta la preferencia del usuario por movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .btn-primary,
+    .btn-secondary,
+    .pricing-card,
+    .store-card,
+    .value-card,
+    .channel-card,
+    .cert-item,
+    .social-links a {
+        transition: none !important;
+    }
+
+    .btn-primary:hover,
+    .pricing-card:hover,
+    .store-card:hover,
+    .value-card:hover,
+    .channel-card:hover,
+    .cert-item:hover,
+    .social-links a:hover {
+        transform: none !important;
+    }
+}
