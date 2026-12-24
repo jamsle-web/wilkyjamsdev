@@ -357,26 +357,83 @@ document.addEventListener('DOMContentLoaded', () => {
         setLanguage(initialLang);
     }
 
-    /* ----- SCROLLSPY (sección activa en one-page) ----- */
-    const spySections = document.querySelectorAll('section[id]');
-    const spyLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-    if (spySections.length && spyLinks.length && 'IntersectionObserver' in window) {
-        const linkMap = new Map();
-        spyLinks.forEach(a => {
-            const id = a.getAttribute('href').slice(1);
-            if (id) linkMap.set(id, a);
-        });
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    spyLinks.forEach(a => a.classList.remove('active'));
-                    const link = linkMap.get(entry.target.id);
-                    if (link) link.classList.add('active');
-                }
-            });
-        }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-        spySections.forEach(s => observer.observe(s));
+  
+/* ----- NAVEGACIÓN ACTIVA + SCROLLSPY ----- */
+
+// Identificar automáticamente la página actual.
+const navPageLinks = document.querySelectorAll('.nav-links a[href]');
+
+const normalizePath = (pathname) => {
+    const path = pathname.replace(/\/+$/, '');
+    return path || '/';
+};
+
+const currentPath = normalizePath(window.location.pathname);
+
+navPageLinks.forEach(link => {
+    const href = link.getAttribute('href');
+
+    if (!href || href.startsWith('#')) return;
+
+    try {
+        const linkUrl = new URL(href, window.location.href);
+        const linkPath = normalizePath(linkUrl.pathname);
+
+        const isBlogPost = currentPath.endsWith('/blog/blog-post.html');
+        const isBlogLink = linkPath.endsWith('/blog/index.html');
+
+        const isCurrentPage = isBlogPost
+            ? isBlogLink
+            : linkPath === currentPath;
+
+        link.classList.toggle('active', isCurrentPage);
+
+        if (isCurrentPage) {
+            link.setAttribute('aria-current', 'page');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    } catch (error) {
+        console.warn('No se pudo identificar el enlace:', href);
     }
+});
+
+// Scrollspy para las secciones internas de cada página.
+const spySections = document.querySelectorAll('section[id]');
+const spyLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+
+if (spySections.length && spyLinks.length && 'IntersectionObserver' in window) {
+    const linkMap = new Map();
+
+    spyLinks.forEach(link => {
+        const id = link.getAttribute('href').slice(1);
+        if (id) linkMap.set(id, link);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                spyLinks.forEach(link => {
+                    link.classList.remove('active');
+                    link.removeAttribute('aria-current');
+                });
+
+                const link = linkMap.get(entry.target.id);
+
+                if (link) {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'location');
+                }
+            }
+        });
+    }, {
+        rootMargin: '-45% 0px -50% 0px',
+        threshold: 0
+    });
+
+    spySections.forEach(section => observer.observe(section));
+}
+
 
     /* ----- FAQ ACORDEÓN ----- */
     document.querySelectorAll('.faq-question').forEach(q => {
