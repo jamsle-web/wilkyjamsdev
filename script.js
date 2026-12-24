@@ -228,7 +228,7 @@ const translations = {
         "process.4.title": "Lanzamiento y soporte",
         "process.4.desc": "Publicamos tu proyecto y te acompaño en el periodo posterior para ajustes y dudas.",
         "aboutpage.bio1": "Wilkyjams Dev es un estudio digital independiente enfocado en desarrollar soluciones para la presencia online de negocios y marcas. Nuestro trabajo abarca desarrollo web, diseño UI/UX y marketing digital.",
-        "aboutpage.bio2": "Empecé programando páginas simples por curiosidad, y con el tiempo esa curiosidad se convirtió en una carrera enfocada en diseño web (UI/UX), optimización SEO y marketing basado en datos.",
+        "aboutpage.bio2": "Cada proyecto comienza por comprender las necesidades del negocio y de sus usuarios. Prestamos atención a la estructura, la navegación, la presentación del contenido y la experiencia en dispositivos móviles.",
         "aboutpage.bio3": "Fuera de la pantalla, sigo aprendiendo constantemente: cada certificación, cada proyecto y cada cliente me enseña algo nuevo que llevo al siguiente trabajo.",
         "values.communication.title": "Comunicación clara",
         "values.communication.desc": "Sin tecnicismos innecesarios: te explico cada decisión de diseño en un lenguaje que entiendas.",
