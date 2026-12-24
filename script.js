@@ -14,7 +14,7 @@ window.applyContentOverrides = function () {
     const lang = (typeof currentLang !== 'undefined' ? currentLang : (localStorage.getItem('jp_lang') || 'es'));
     const values = overrides?.[file]?.[lang] || {};
     Object.entries(values).forEach(([key, value]) => {
-         if (file === 'index.html' && key === 'hero.subtitle') return;
+         if (file === 'index.html' && ['hero.subtitle', 'hero.greeting', 'hero.name', 'hero.description'].includes(key)) return;
         document.querySelectorAll(`[data-i18n="${CSS.escape(key)}"]`).forEach(el => {
             el.innerHTML = String(value ?? '');
         });
