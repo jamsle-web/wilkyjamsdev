@@ -197,7 +197,13 @@ h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font
 p { color: var(--text-muted); font-size: 1.05rem; }
 
 /* ===== HERO ===== */
-.glass-hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; padding: 60px; border-top: none !important; }
+.glass-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    padding: 72px 80px;
+    border-top: none !important;
+}
 .hero-content .subtitle { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-1); background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 8px 18px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 24px; }
 .hero-content h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; line-height: 1.1; text-transform: uppercase; margin-bottom: 24px; }
 .highlight { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
