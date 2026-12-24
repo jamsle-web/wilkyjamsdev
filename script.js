@@ -311,7 +311,7 @@ const translations = {
         "nav.blog": "Blog",
         "nav.portfolio": "View Portfolio",
         "nav.portfolio_short": "Portfolio",
-        "hero.subtitle": "Web Design · Digital Marketing",
+        "hero.subtitle": "Digital design made for people.",
         "hero.greeting": "Design and Strategy",
         "hero.name": "for your Brand",
         "hero.description": "High-impact digital solutions. I combine design, technology, and AI to grow your business.",
