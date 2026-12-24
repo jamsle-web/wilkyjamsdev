@@ -67,117 +67,603 @@
         </div>
     </nav>
 
-    <!-- ===== HERO DE PÁGINA ===== -->
-    <section class="page-hero" data-page="services">
-        <div class="container">
-            <span class="label" data-i18n="services.hero_label">Servicios</span>
-            <h1 data-i18n-prefix="services.hero_title_prefix">Soluciones digitales a la medida de tu <span class="highlight" data-i18n="services.hero_title_highlight">marca</span></h1>
-            <p data-i18n="services.hero_desc">Diseño web, marketing digital y estrategia de marca en paquetes claros, o hechos completamente a tu medida.</p>
-        </div>
-    </section>
+   
+<!-- =========================================================
+     WILKYJAMS DEV — SERVICES CATALOG
+     Main content: hero, filters, catalog, details, process, CTA
+     ========================================================= -->
 
-    <!-- ===== PLANES / PRICING ===== -->
-    <section id="pricing">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="label" data-i18n="services.plans_label">Planes</span>
-                <h2 data-i18n="services.plans_title">Elige el paquete ideal para ti</h2>
-                <p data-i18n="services.plans_desc">Precios de referencia en dólares (USD). Cada proyecto se ajusta según alcance, plazos y contenido.</p>
-            </div>
-            <div class="pricing-grid">
-                <div class="pricing-card" data-aos="fade-up" data-aos-delay="50">
-                    <h4 class="plan-name" data-i18n="plans.landing.title">Landing Page</h4>
-                    <p class="plan-desc" data-i18n="plans.landing.desc">Ideal para lanzar un producto, servicio o campaña específica.</p>
-                    <div class="plan-price">$180 <span data-i18n="plans.per_project">/ proyecto</span></div>
-                    <ul>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.landing.f1">Diseño de 1 página (una sola sección larga)</span></li>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.landing.f2">Responsive (móvil, tablet, escritorio)</span></li>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.landing.f3">Formulario de contacto</span></li>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.landing.f4">Optimización SEO básica</span></li>
-                        <li class="disabled"><i class="fas fa-times"></i> <span data-i18n="plans.landing.f5">Panel de administración</span></li>
-                    </ul>
-                    <a href="https://wa.me/18099995904?text=Hola%20Jamsle%2C%20me%20interesa%20el%20plan%20Landing%20Page" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="justify-content:center;" data-service-plan="landing" data-i18n="services.request">Solicitar</a>
-                </div>
-                <div class="pricing-card featured" data-aos="fade-up" data-aos-delay="150">
-                    <span class="badge-popular" data-i18n="services.popular">Más elegido</span>
-                    <h4 class="plan-name" data-i18n="plans.full.title">Sitio Web Completo</h4>
-                    <p class="plan-desc" data-i18n="plans.full.desc">Un sitio multi-página para presentar tu negocio de forma profesional.</p>
-                    <div class="plan-price">$450 <span data-i18n="plans.per_project">/ proyecto</span></div>
-                    <ul>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.full.f1">Hasta 5 páginas (Inicio, Sobre, Servicios, Contacto...)</span></li>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.full.f2">Diseño 100% personalizado</span></li>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.full.f3">Responsive + animaciones</span></li>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.full.f4">SEO on-page + Google Analytics</span></li>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.full.f5">1 mes de soporte post-lanzamiento</span></li>
-                    </ul>
-                    <a href="https://wa.me/18099995904?text=Hola%20Jamsle%2C%20me%20interesa%20el%20plan%20Sitio%20Web%20Completo" target="_blank" rel="noopener noreferrer" class="btn-primary" style="justify-content:center;" data-service-plan="full" data-i18n="services.request">Solicitar</a>
-                </div>
-                <div class="pricing-card" data-aos="fade-up" data-aos-delay="250">
-                    <h4 class="plan-name" data-i18n="plans.brand.title">Marca + Marketing</h4>
-                    <p class="plan-desc" data-i18n="plans.brand.desc">Identidad visual, sitio web y estrategia de contenido para escalar tu marca.</p>
-                    <div class="plan-price">$850 <span data-i18n="plans.per_project">/ proyecto</span></div>
-                    <ul>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.brand.f1">Todo lo del plan Sitio Web Completo</span></li>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.brand.f2">Diseño de logo + manual de marca</span></li>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.brand.f3">Plan de contenido para redes (1 mes)</span></li>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.brand.f4">Estrategia SEO avanzada</span></li>
-                        <li><i class="fas fa-check"></i> <span data-i18n="plans.brand.f5">Reunión mensual de seguimiento</span></li>
-                    </ul>
-                    <a href="https://wa.me/18099995904?text=Hola%20Jamsle%2C%20me%20interesa%20el%20plan%20Marca%20%2B%20Marketing" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="justify-content:center;" data-service-plan="brand" data-i18n="services.request">Solicitar</a>
-                </div>
-            </div>
-            <p style="text-align:center; color: var(--text-muted); margin-top: 40px; font-size: 0.9rem;">
-                <span data-i18n="services.custom_prefix">¿Necesitas algo diferente?</span> <a href="contacto.html" style="color: var(--accent-2); font-weight: 600;" data-i18n="services.custom_link">Cuéntame tu proyecto</a> <span data-i18n="services.custom_suffix">y armamos una propuesta a tu medida.</span>
+<!-- ===== SERVICES HERO ===== -->
+<section class="services-hero page-hero" data-page="services">
+    <div class="container">
+        <span class="services-eyebrow">
+            DIGITAL SERVICES · WILKYJAMS DEV
+        </span>
+
+        <h1>
+            Soluciones digitales para
+            <span class="services-gradient-text">llevar tu marca más lejos.</span>
+        </h1>
+
+        <p>
+            Desde el desarrollo web hasta el diseño de marca, la creatividad
+            visual y el marketing digital. Encuentra el servicio que necesitas
+            y descubre cómo podemos ayudarte.
+        </p>
+
+        <div class="services-hero-actions">
+            <a href="#services-catalog" class="btn-primary">
+                Explorar servicios
+                <i class="fas fa-arrow-down"></i>
+            </a>
+
+            <a href="contacto.html" class="btn-secondary">
+                Cuéntanos tu proyecto
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="services-hero-note">
+            <i class="fas fa-check-circle"></i>
+            Soluciones personalizadas · Atención directa · Propuestas a medida
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES CATALOG ===== -->
+<section id="services-catalog" class="services-catalog-section">
+    <div class="container">
+
+        <div class="services-section-heading">
+            <span class="services-section-label">NUESTROS SERVICIOS</span>
+            <h2>¿Qué necesitas crear o mejorar?</h2>
+            <p>
+                Explora las categorías, selecciona un servicio y pulsa
+                «Ver detalles» para conocer lo que podemos desarrollar.
             </p>
         </div>
-    </section>
 
-    <!-- ===== PROCESO DE TRABAJO ===== -->
-    <section id="process" style="background: rgba(255,255,255,0.01);">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="label" data-i18n="services.process_label">Cómo trabajamos</span>
-                <h2 data-i18n="services.process_title">De la idea al lanzamiento</h2>
-                <p data-i18n="services.process_desc">Un proceso simple y transparente, pensado para que siempre sepas en qué etapa está tu proyecto.</p>
+        <!-- CATEGORY FILTERS -->
+        <div class="services-filters" role="group" aria-label="Filtrar servicios">
+            <button class="service-filter is-active" type="button"
+                    data-filter="all" aria-pressed="true">
+                Todos los servicios
+            </button>
+
+            <button class="service-filter" type="button"
+                    data-filter="web" aria-pressed="false">
+                Web Development
+            </button>
+
+            <button class="service-filter" type="button"
+                    data-filter="design" aria-pressed="false">
+                Marca y Diseño
+            </button>
+
+            <button class="service-filter" type="button"
+                    data-filter="creative" aria-pressed="false">
+                Fotografía e IA
+            </button>
+
+            <button class="service-filter" type="button"
+                    data-filter="documents" aria-pressed="false">
+                Documentos
+            </button>
+
+            <button class="service-filter" type="button"
+                    data-filter="marketing" aria-pressed="false">
+                Marketing
+            </button>
+        </div>
+
+        <!-- SERVICE GRID -->
+        <div class="services-catalog-grid" id="servicesGrid">
+
+            <!-- WEB DEVELOPMENT -->
+            <article class="service-catalog-card" data-category="web">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=900&q=75"
+                         alt="Diseño y planificación de una página web"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">WEB DEVELOPMENT</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">01 / WEB</span>
+                    <h3>Landing Pages</h3>
+                    <p>
+                        Páginas estratégicas diseñadas para presentar una oferta,
+                        captar contactos y facilitar conversiones.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="landing-page">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="service-catalog-card" data-category="web">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1642177977596-36c73531208d?auto=format&fit=crop&w=900&q=75"
+                         alt="Sitio web profesional en una pantalla de ordenador"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">WEB DEVELOPMENT</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">02 / WEB</span>
+                    <h3>Sitios Web Corporativos</h3>
+                    <p>
+                        Sitios profesionales para presentar tu empresa, servicios,
+                        equipo, información y canales de contacto.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="corporate-website">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="service-catalog-card" data-category="web">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1618477388954-7852f32655ec?auto=format&fit=crop&w=900&q=75"
+                         alt="Desarrollo de software y trabajo de programación"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">WEB DEVELOPMENT</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">03 / WEB</span>
+                    <h3>Desarrollo Web a Medida</h3>
+                    <p>
+                        Experiencias y funcionalidades web adaptadas a las
+                        necesidades y procesos de cada proyecto.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="custom-development">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="service-catalog-card" data-category="web">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1791197738079-d25b54cd42dc?auto=format&fit=crop&w=900&q=75"
+                         alt="Herramientas de diseño y trabajo digital en un escritorio"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">WEB PERFORMANCE</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">04 / WEB</span>
+                    <h3>Optimización y Rendimiento</h3>
+                    <p>
+                        Mejoras de velocidad, estructura, experiencia móvil
+                        y rendimiento técnico de sitios existentes.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="web-optimization">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="service-catalog-card" data-category="web">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=900&q=75"
+                         alt="Planificación de estructura y contenido web"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">SEO</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">05 / WEB</span>
+                    <h3>SEO Técnico y On-Page</h3>
+                    <p>
+                        Organización de contenido, metadatos, estructura
+                        y aspectos técnicos para facilitar la indexación.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="seo">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- BRAND & DESIGN -->
+            <article class="service-catalog-card" data-category="design">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1748326650737-33500fdfda30?auto=format&fit=crop&w=900&q=75"
+                         alt="Diseño de logotipo mediante herramientas digitales"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">BRAND DESIGN</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">06 / DESIGN</span>
+                    <h3>Logotipos Profesionales</h3>
+                    <p>
+                        Diseño de logotipos para marcas que necesitan una
+                        identidad visual reconocible y coherente.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="logo-design">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="service-catalog-card" data-category="design">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1605098293544-25f4c32344c8?auto=format&fit=crop&w=900&q=75"
+                         alt="Materiales gráficos para identidad de marca"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">BRAND IDENTITY</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">07 / DESIGN</span>
+                    <h3>Identidad Visual de Marca</h3>
+                    <p>
+                        Sistemas visuales con colores, tipografías y recursos
+                        gráficos para mantener una imagen consistente.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="brand-identity">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="service-catalog-card" data-category="design">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1605098293544-25f4c32344c8?auto=format&fit=crop&w=900&q=75"
+                         alt="Diseño de tarjetas de presentación profesionales"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">PRINT DESIGN</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">08 / DESIGN</span>
+                    <h3>Business Cards</h3>
+                    <p>
+                        Tarjetas de presentación profesionales para comunicar
+                        tus datos y reforzar la imagen de tu negocio.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="business-cards">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="service-catalog-card" data-category="design">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=900&q=75"
+                         alt="Diseño de piezas gráficas y composiciones visuales"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">GRAPHIC DESIGN</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">09 / DESIGN</span>
+                    <h3>Flyers y Publicidad</h3>
+                    <p>
+                        Diseños para promociones, anuncios, eventos,
+                        lanzamientos y comunicación comercial.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="flyers">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="service-catalog-card" data-category="design">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1759215524649-78b47fc790e0?auto=format&fit=crop&w=900&q=75"
+                         alt="Diseño de contenido para redes sociales"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">SOCIAL DESIGN</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">10 / DESIGN</span>
+                    <h3>Diseño para Redes Sociales</h3>
+                    <p>
+                        Publicaciones, portadas, historias y piezas visuales
+                        adaptadas a la identidad de tu marca.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="social-design">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- PHOTO & AI -->
+            <article class="service-catalog-card" data-category="creative">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1791197738079-d25b54cd42dc?auto=format&fit=crop&w=900&q=75"
+                         alt="Edición fotográfica en un espacio de trabajo creativo"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">PHOTO EDITING</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">11 / CREATIVE</span>
+                    <h3>Edición y Retoque Fotográfico</h3>
+                    <p>
+                        Ajustes de luz, color, limpieza visual, composición
+                        y mejora de fotografías.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="photo-editing">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="service-catalog-card" data-category="creative">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1791197738079-d25b54cd42dc?auto=format&fit=crop&w=900&q=75"
+                         alt="Herramientas digitales para creación de imágenes"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">AI CREATIVE</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">12 / CREATIVE</span>
+                    <h3>Kits Fotográficos con IA</h3>
+                    <p>
+                        Colecciones de imágenes creativas generadas o
+                        transformadas con herramientas de inteligencia artificial.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="ai-photo-kit">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- PROFESSIONAL DOCUMENTS -->
+            <article class="service-catalog-card" data-category="documents">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1706759755831-bbbcca338f67?auto=format&fit=crop&w=900&q=75"
+                         alt="Preparación de currículum y perfil profesional"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">CAREER DOCUMENTS</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">13 / DOCUMENTS</span>
+                    <h3>Currículum Profesional</h3>
+                    <p>
+                        CV estructurados y visualmente cuidados, con versiones
+                        adaptadas a sistemas de selección ATS cuando corresponda.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="professional-cv">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="service-catalog-card" data-category="documents">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1706759755831-bbbcca338f67?auto=format&fit=crop&w=900&q=75"
+                         alt="Documentos y presentaciones de negocios"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">BUSINESS DOCUMENTS</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">14 / DOCUMENTS</span>
+                    <h3>Presentaciones Profesionales</h3>
+                    <p>
+                        Presentaciones y documentos visuales para propuestas,
+                        proyectos, reuniones y comunicación empresarial.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="presentations">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- DIGITAL MARKETING -->
+            <article class="service-catalog-card" data-category="marketing">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1759215524649-78b47fc790e0?auto=format&fit=crop&w=900&q=75"
+                         alt="Planificación de marketing y comunicación digital"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">DIGITAL MARKETING</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">15 / MARKETING</span>
+                    <h3>Estrategia de Marketing Digital</h3>
+                    <p>
+                        Planificación de presencia digital, objetivos,
+                        comunicación y acciones para tu negocio.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="digital-marketing">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="service-catalog-card" data-category="marketing">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1759215524649-78b47fc790e0?auto=format&fit=crop&w=900&q=75"
+                         alt="Organización de contenido y calendario digital"
+                         loading="lazy" decoding="async">
+                    <span class="service-card-category">CONTENT STRATEGY</span>
+                </div>
+                <div class="service-card-content">
+                    <span class="service-card-number">16 / MARKETING</span>
+                    <h3>Contenido y Campañas</h3>
+                    <p>
+                        Organización de contenido, conceptos creativos y
+                        materiales para campañas digitales.
+                    </p>
+                    <button class="service-details-button" type="button"
+                            data-service-id="content-campaigns">
+                        Ver detalles <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="services-no-results" id="servicesNoResults" hidden>
+            No hay servicios disponibles en esta categoría.
+        </p>
+
+    </div>
+</section>
+
+<!-- ===== SERVICE DETAILS DIALOG ===== -->
+<div class="service-modal" id="serviceModal"
+     aria-hidden="true" role="dialog"
+     aria-modal="true" aria-labelledby="serviceModalTitle">
+
+    <div class="service-modal-backdrop" data-close-service></div>
+
+    <div class="service-modal-panel" role="document">
+        <button class="service-modal-close" type="button"
+                aria-label="Cerrar detalles" data-close-service>
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div class="service-modal-layout">
+            <div class="service-modal-image-wrap">
+                <img id="serviceModalImage" src="" alt="">
+                <span id="serviceModalCategory"></span>
             </div>
-            <div class="values-grid">
-                <div class="value-card" data-aos="fade-up" data-aos-delay="50">
-                    <span class="timeline-date">01</span>
-                    <h4 data-i18n="process.1.title">Descubrimiento</h4>
-                    <p data-i18n="process.1.desc">Conversamos sobre tu marca, objetivos, referencias y público para entender qué necesitas realmente.</p>
+
+            <div class="service-modal-content">
+                <span class="services-section-label">DETALLES DEL SERVICIO</span>
+
+                <h2 id="serviceModalTitle"></h2>
+                <p id="serviceModalDescription"></p>
+
+                <div class="service-modal-block">
+                    <h3>¿Para quién es?</h3>
+                    <p id="serviceModalAudience"></p>
                 </div>
-                <div class="value-card" data-aos="fade-up" data-aos-delay="150">
-                    <span class="timeline-date">02</span>
-                    <h4 data-i18n="process.2.title">Propuesta y diseño</h4>
-                    <p data-i18n="process.2.desc">Te presento una propuesta clara de alcance, tiempos e inversión, y empezamos con el diseño visual.</p>
+
+                <div class="service-modal-block">
+                    <h3>¿Qué puede incluir?</h3>
+                    <ul id="serviceModalIncludes"></ul>
                 </div>
-                <div class="value-card" data-aos="fade-up" data-aos-delay="250">
-                    <span class="timeline-date">03</span>
-                    <h4 data-i18n="process.3.title">Desarrollo</h4>
-                    <p data-i18n="process.3.desc">Construyo el sitio o la pieza de marketing, con revisiones contigo en cada etapa clave.</p>
+
+                <div class="service-modal-block">
+                    <h3>¿Qué recibirás?</h3>
+                    <p id="serviceModalDeliverables"></p>
                 </div>
-                <div class="value-card" data-aos="fade-up" data-aos-delay="350">
-                    <span class="timeline-date">04</span>
-                    <h4 data-i18n="process.4.title">Lanzamiento y soporte</h4>
-                    <p data-i18n="process.4.desc">Publicamos tu proyecto y te acompaño en el periodo posterior para ajustes y dudas.</p>
+
+                <div class="service-modal-note">
+                    Cada solicitud se revisa de forma individual.
+                    El alcance, los plazos y la propuesta se definen
+                    después de conocer las necesidades del proyecto.
                 </div>
+
+                <a href="#" id="serviceModalWhatsApp"
+                   class="btn-primary service-modal-cta"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp"></i>
+                    Solicitar este servicio
+                </a>
             </div>
         </div>
-    </section>
+    </div>
+</div>
 
-    <!-- ===== CTA FINAL ===== -->
-    <section id="cta" style="padding-top: 0;">
-        <div class="container">
-            <div class="contact-wrapper glass-panel" style="grid-template-columns: 1fr; text-align: center; padding: 60px 40px;" data-aos="zoom-in">
-                <h3 data-i18n="services.cta_title" style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 12px;">¿Listo para empezar tu proyecto?</h3>
-                <p data-i18n="services.cta_desc" style="color: var(--text-muted); max-width: 500px; margin: 0 auto 28px;">Escríbeme y conversemos sobre cómo llevar tu marca al siguiente nivel.</p>
-                <div class="hero-buttons" style="justify-content: center;">
-                    <a href="https://wa.me/18099995904" data-site-setting="whatsapp" target="_blank" rel="noopener noreferrer" class="btn-primary"><i class="fas fa-paper-plane"></i> <span data-i18n="services.whatsapp">Hablemos por WhatsApp</span></a>
-                    <a href="contacto.html" class="btn-secondary"><i class="fas fa-envelope"></i> <span data-i18n="services.contact_link">Ir a Contacto</span></a>
+<!-- ===== HOW WE WORK ===== -->
+<section id="process" class="services-process-section">
+    <div class="container">
+
+        <div class="services-section-heading">
+            <span class="services-section-label">NUESTRO PROCESO</span>
+            <h2>Un proceso claro desde el primer contacto</h2>
+            <p>
+                Queremos que sepas qué sucede después de elegir un servicio.
+                Cada proyecto comienza con una conversación y una propuesta.
+            </p>
+        </div>
+
+        <div class="services-process-grid">
+
+            <article class="services-process-card">
+                <span class="services-process-number">01</span>
+                <div class="services-process-icon">
+                    <i class="fas fa-comments"></i>
                 </div>
+                <h3>Nos cuentas tu idea</h3>
+                <p>
+                    Nos explicas qué necesitas, cuál es tu objetivo y qué
+                    resultado esperas conseguir.
+                </p>
+            </article>
+
+            <article class="services-process-card">
+                <span class="services-process-number">02</span>
+                <div class="services-process-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Evaluamos el proyecto</h3>
+                <p>
+                    Revisamos tus necesidades, referencias, alcance y
+                    características para definir una propuesta.
+                </p>
+            </article>
+
+            <article class="services-process-card">
+                <span class="services-process-number">03</span>
+                <div class="services-process-icon">
+                    <i class="fas fa-pen-ruler"></i>
+                </div>
+                <h3>Diseñamos y desarrollamos</h3>
+                <p>
+                    Trabajamos en la solución acordada y mantenemos
+                    comunicación durante las etapas importantes.
+                </p>
+            </article>
+
+            <article class="services-process-card">
+                <span class="services-process-number">04</span>
+                <div class="services-process-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Revisamos y entregamos</h3>
+                <p>
+                    Comprobamos los entregables y coordinamos la entrega
+                    conforme al alcance definido.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section id="cta" class="services-final-cta">
+    <div class="container">
+        <div class="services-final-cta-panel">
+            <span class="services-section-label">HABLEMOS DE TU PROYECTO</span>
+
+            <h2>¿Tienes una idea en mente?</h2>
+
+            <p>
+                Cuéntanos qué quieres crear, mejorar o transformar.
+                Revisaremos tu solicitud y conversaremos sobre la mejor
+                solución para tu proyecto.
+            </p>
+
+            <div class="services-hero-actions">
+                <a href="https://wa.me/18099995904"
+                   data-site-setting="whatsapp"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-primary">
+                    <i class="fab fa-whatsapp"></i>
+                    Contactar por WhatsApp
+                </a>
+
+                <a href="contacto.html" class="btn-secondary">
+                    Ir a Contacto
+                    <i class="fas fa-arrow-right"></i>
+                </a>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
     <!-- ===== FOOTER ===== -->
     <footer>
