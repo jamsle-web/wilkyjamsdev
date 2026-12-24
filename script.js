@@ -155,7 +155,7 @@ const translations = {
         "aboutpage.hero_title_prefix": "Soluciones digitales para ",
         "aboutpage.hero_title_highlight": "marcas que quieren avanzar",
         "aboutpage.hero_title": "Detrás de cada diseño hay una historia",
-        "aboutpage.hero_desc": "Soy Jamsle Porcena: diseñador web, especialista en marketing digital y, sobre todo, alguien a quien le apasiona ayudar a marcas a encontrar su voz digital.",
+        "aboutpage.hero_desc": "Wilkyjams Dev es un estudio digital independiente especializado en desarrollo web, diseño UI/UX y marketing digital. Creamos experiencias digitales funcionales, cuidadas y alineadas con los objetivos de cada marca.",
         "aboutpage.bio_title": "Del Caribe al mundo digital",
         "aboutpage.values_label": "Cómo trabajo",
         "aboutpage.values_title": "Los valores detrás de cada proyecto",
