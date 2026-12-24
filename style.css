@@ -1621,7 +1621,7 @@ footer { padding: 60px 0 30px; border-top: 1px solid var(--glass-border); text-a
     }
 
     .service-catalog-card:hover,
-    .service-process-card:hover {
+    .services-process-card:hover {
         transform: none !important;
     }
 
