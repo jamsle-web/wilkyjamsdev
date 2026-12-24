@@ -153,7 +153,7 @@ const translations = {
         "services.view": "Ver servicios",
         "aboutpage.hero_label": "Sobre Wilkyjams Dev",
         "aboutpage.hero_title_prefix": "Soluciones digitales para ",
-        "aboutpage.hero_title_highlight": "historia",
+        "aboutpage.hero_title_highlight": "marcas que quieren avanzar",
         "aboutpage.hero_title": "Detrás de cada diseño hay una historia",
         "aboutpage.hero_desc": "Soy Jamsle Porcena: diseñador web, especialista en marketing digital y, sobre todo, alguien a quien le apasiona ayudar a marcas a encontrar su voz digital.",
         "aboutpage.bio_title": "Del Caribe al mundo digital",
