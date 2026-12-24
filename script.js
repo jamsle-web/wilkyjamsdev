@@ -852,7 +852,7 @@ const translations = {
         "nav.blog": "Blog",
         "nav.portfolio": "Ver Portfólio",
         "nav.portfolio_short": "Portfólio",
-        "hero.subtitle": "Web Design · Marketing Digital",
+        "hero.subtitle": "Design digital pensado para pessoas.",
         "hero.greeting": "Design e Estratégia",
         "hero.name": "para sua Marca",
         "hero.description": "Soluções digitais de alto impacto. Combino design, tecnologia e IA para fazer crescer o seu negócio.",
