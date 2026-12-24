@@ -287,7 +287,7 @@ const translations = {
         "page.title.cookies": "Cookies · Wilkyjams Dev",
         "page.title.help": "Centro de ayuda · Wilkyjams Dev",
         "page.description.home": "Diseño web, UI/UX y marketing digital de Wilkyjams Dev. Portafolio de proyectos, servicios y soluciones digitales.",
-        "page.description.about": "Conoce a Jamsle Porcena, diseñador web y especialista en marketing digital, UI/UX e inteligencia artificial.",
+        "page.description.about": "Conoce Wilkyjams Dev, un estudio digital independiente especializado en desarrollo web, diseño UI/UX y marketing digital para negocios y marcas.",
         "page.description.services": "Servicios de diseño web, marketing digital y estrategia de marca a medida.",
         "page.description.contact": "Contacta a Jamsle Porcena para proyectos de diseño web, UI/UX, desarrollo y marketing digital.",
         "page.description.store": "Productos digitales listos para usar: logos, sitios web, landing pages, apps, flyers y más.",
