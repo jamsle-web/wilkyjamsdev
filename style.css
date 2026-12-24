@@ -736,3 +736,153 @@ footer { padding: 60px 0 30px; border-top: 1px solid var(--glass-border); text-a
         transform: none !important;
     }
 }
+/* ===== HOME SERVICES — PREMIUM GLASS ===== */
+
+.home-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+}
+
+.home-service-card {
+    position: relative;
+    padding: 34px;
+    border: 1px solid rgba(142, 182, 155, 0.12);
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.045),
+        rgba(35, 83, 71, 0.055)
+    );
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.home-service-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(142, 182, 155, 0.38);
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.065),
+        rgba(35, 83, 71, 0.13)
+    );
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.20),
+                0 0 28px rgba(35, 83, 71, 0.12);
+}
+
+.home-service-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(142, 182, 155, 0.22);
+    border-radius: 15px;
+    background: rgba(35, 83, 71, 0.20);
+    color: var(--brand-green-sage, #8EB69B);
+    font-size: 21px;
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease;
+}
+
+.home-service-card:hover .home-service-icon {
+    transform: translateY(-3px);
+    background: rgba(35, 83, 71, 0.35);
+}
+
+.home-service-card h3 {
+    margin-bottom: 12px;
+    color: #DAF1DE;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.home-service-card p {
+    margin: 0;
+    color: rgba(218, 241, 222, 0.68);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.home-services-action {
+    display: flex;
+    justify-content: center;
+    margin-top: 42px;
+}
+
+.home-services-action .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.home-services-action .btn-primary i {
+    transition: transform 0.3s ease;
+}
+
+.home-services-action .btn-primary:hover i {
+    transform: translateX(5px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .home-services-grid {
+        gap: 16px;
+    }
+
+    .home-service-card {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 520px) {
+    .home-services-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 32px;
+    }
+
+    .home-service-card {
+        padding: 26px;
+    }
+
+    .home-service-icon {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 19px;
+        font-size: 19px;
+    }
+
+    .home-service-card h3 {
+        font-size: 1.1rem;
+    }
+
+    .home-service-card p {
+        font-size: 0.9rem;
+    }
+
+    .home-services-action {
+        margin-top: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-service-card,
+    .home-service-icon,
+    .home-services-action .btn-primary i {
+        transition: none;
+    }
+
+    .home-service-card:hover,
+    .home-service-card:hover .home-service-icon {
+        transform: none;
+    }
+}
