@@ -73,31 +73,38 @@
      Main content: hero, filters, catalog, details, process, CTA
      ========================================================= -->
 
+
 <!-- ===== SERVICES HERO ===== -->
 <section class="services-hero page-hero" data-page="services">
     <div class="container">
-        <span class="services-eyebrow">
+        <span class="services-eyebrow"
+              data-i18n="services.catalog.eyebrow">
             DIGITAL SERVICES · WILKYJAMS DEV
         </span>
 
         <h1>
-            Soluciones digitales para
-            <span class="services-gradient-text">llevar tu marca más lejos.</span>
+            <span data-i18n="services.catalog.hero_prefix">Soluciones digitales para</span>
+            <span class="services-gradient-text"
+                  data-i18n="services.catalog.hero_highlight">
+                llevar tu marca más lejos.
+            </span>
         </h1>
 
-        <p>
+        <p data-i18n="services.catalog.hero_description">
             Desde el desarrollo web hasta el diseño de marca, la creatividad
             visual y el marketing digital. Encuentra el servicio que necesitas
             y descubre cómo podemos ayudarte.
         </p>
 
         <div class="services-hero-actions">
-            <a href="#services-catalog" class="btn-primary">
+            <a href="#services-catalog" class="btn-primary"
+               data-i18n="services.catalog.explore">
                 Explorar servicios
                 <i class="fas fa-arrow-down"></i>
             </a>
 
-            <a href="contacto.html" class="btn-secondary">
+            <a href="contacto.html" class="btn-secondary"
+               data-i18n="services.catalog.contact">
                 Cuéntanos tu proyecto
                 <i class="fas fa-arrow-right"></i>
             </a>
@@ -105,10 +112,13 @@
 
         <div class="services-hero-note">
             <i class="fas fa-check-circle"></i>
-            Soluciones personalizadas · Atención directa · Propuestas a medida
+            <span data-i18n="services.catalog.hero_note">
+                Soluciones personalizadas · Atención directa · Propuestas a medida
+            </span>
         </div>
     </div>
 </section>
+
 
 <!-- ===== SERVICES CATALOG ===== -->
 <section id="services-catalog" class="services-catalog-section">
