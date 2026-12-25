@@ -1629,3 +1629,191 @@ footer { padding: 60px 0 30px; border-top: 1px solid var(--glass-border); text-a
         scroll-behavior: auto;
     }
 }
+
+/* =========================================================
+   WILKYJAMS DEV — RESPONSIVE REFINEMENT
+   Ajustes adicionales para catálogo y modal de servicios
+   ========================================================= */
+
+/* Evita desbordamientos internos en tarjetas y textos */
+.services-catalog-grid,
+.service-catalog-card,
+.service-card-content,
+.service-modal-panel,
+.service-modal-content {
+    min-width: 0;
+}
+
+.service-card-content h3,
+.service-card-content p,
+.service-modal-content h2,
+.service-modal-content p,
+.service-modal-block li,
+.service-modal-note {
+    overflow-wrap: anywhere;
+}
+
+/* Área táctil cómoda */
+.service-details-button {
+    min-height: 44px;
+    padding: 8px 0;
+    touch-action: manipulation;
+}
+
+.service-filter {
+    min-height: 44px;
+    touch-action: manipulation;
+}
+
+.service-modal-close {
+    width: 46px;
+    height: 46px;
+    touch-action: manipulation;
+}
+
+/* Imágenes adaptables */
+.service-card-image img,
+.service-modal-image-wrap img {
+    max-width: 100%;
+}
+
+/* Modal: límites de altura y desplazamiento */
+.service-modal {
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.service-modal-panel {
+    max-height: min(88vh, 850px);
+    max-height: min(88dvh, 850px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(142, 182, 155, 0.35) transparent;
+}
+
+/* Tablets: imagen arriba y contenido debajo */
+@media (min-width: 641px) and (max-width: 900px) {
+    .service-modal {
+        padding: 18px;
+    }
+
+    .service-modal-panel {
+        width: min(100%, 680px);
+        max-height: 90vh;
+        max-height: 90dvh;
+    }
+
+    .service-modal-layout {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+
+    .service-modal-image-wrap {
+        min-height: 250px;
+        aspect-ratio: 16 / 7;
+    }
+
+    .service-modal-content {
+        padding: 32px;
+    }
+}
+
+/* Móviles: panel inferior con altura dinámica */
+@media (max-width: 640px) {
+    .service-modal {
+        align-items: flex-end;
+        padding: 0;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .service-modal-panel {
+        width: 100%;
+        max-height: 92vh;
+        max-height: 92dvh;
+        border-radius: 22px 22px 0 0;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .service-modal-layout {
+        min-height: 0;
+    }
+
+    .service-modal-image-wrap {
+        min-height: 190px;
+        aspect-ratio: 16 / 8;
+    }
+
+    .service-modal-content {
+        padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
+    }
+
+    .service-modal-close {
+        top: 12px;
+        right: 12px;
+    }
+
+    .service-details-button {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 380px) {
+    .service-modal-content {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .service-modal-image-wrap {
+        min-height: 170px;
+    }
+}
+
+/* Pantallas horizontales con poca altura */
+@media (max-height: 520px) and (max-width: 900px) {
+    .service-modal {
+        align-items: center;
+        padding: 8px;
+    }
+
+    .service-modal-panel {
+        max-height: 96vh;
+        max-height: 96dvh;
+        border-radius: 16px;
+    }
+
+    .service-modal-image-wrap {
+        min-height: 150px;
+    }
+
+    .service-modal-content {
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+}
+
+/* Evita animaciones innecesarias en dispositivos táctiles
+   y respeta las preferencias de movimiento reducido */
+@media (hover: none) and (pointer: coarse) {
+    .service-catalog-card:hover {
+        transform: none;
+    }
+
+    .service-catalog-card:hover .service-card-image img {
+        transform: none;
+    }
+
+    .service-filter:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-details-button,
+    .service-modal-close {
+        transition: none !important;
+    }
+}
