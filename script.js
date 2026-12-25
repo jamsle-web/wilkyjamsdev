@@ -1669,7 +1669,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     let lastFocusedElement = null;
-let previousBodyOverflow = '';
+    let previousBodyOverflow = '';
 
     function openModal(serviceId, trigger) {
         const service = services[serviceId];
@@ -1716,7 +1716,10 @@ let previousBodyOverflow = '';
         modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = previousBodyOverflow;
 
-        lastFocusedElement?.focus();
+       if (lastFocusedElement?.isConnected) {
+            lastFocusedElement.focus();
+        }
+
         lastFocusedElement = null;
     }
 
