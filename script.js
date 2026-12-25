@@ -1670,6 +1670,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     let lastFocusedElement = null;
+let previousBodyOverflow = '';
 
     function openModal(serviceId, trigger) {
         const service = services[serviceId];
@@ -1702,6 +1703,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
+        previousBodyOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
 
         const closeButton = modal.querySelector('.service-modal-close');
@@ -1713,7 +1715,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         modal.classList.remove('is-open');
         modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
+        document.body.style.overflow = previousBodyOverflow;
 
         lastFocusedElement?.focus();
         lastFocusedElement = null;
