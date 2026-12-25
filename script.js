@@ -1730,9 +1730,49 @@ document.addEventListener('DOMContentLoaded', () => {
         button.addEventListener('click', closeModal);
     });
 
+     // CIERRE CON ESCAPE + NAVEGACIÓN ACCESIBLE
     document.addEventListener('keydown', event => {
+        if (!modal.classList.contains('is-open')) return;
+
         if (event.key === 'Escape') {
             closeModal();
+            return;
+        }
+
+        if (event.key !== 'Tab') return;
+
+        const focusable = Array.from(
+            modal.querySelectorAll(
+                'a[href], button:not([disabled]), input:not([disabled]), ' +
+                'select:not([disabled]), textarea:not([disabled]), ' +
+                '[tabindex]:not([tabindex="-1"])'
+            )
+        ).filter(element =>
+            element.getClientRects().length > 0 &&
+            getComputedStyle(element).visibility !== 'hidden'
+        );
+
+        if (!focusable.length) {
+            event.preventDefault();
+            modal.querySelector('.service-modal-panel')?.focus();
+            return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && (
+            document.activeElement === first ||
+            !modal.contains(document.activeElement)
+        )) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && (
+            document.activeElement === last ||
+            !modal.contains(document.activeElement)
+        )) {
+            event.preventDefault();
+            first.focus();
         }
     });
 });
