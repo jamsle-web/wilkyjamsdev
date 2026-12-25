@@ -1300,8 +1300,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-console.log('🚀 Portafolio de Jamsle Porcena - Todos los sistemas operativos.');
-console.log('📧 porcenatjamsle07@gmail.com');
+console.log('[Wilkyjams Dev] Application initialized successfully.');
 
 /* ===== LÓGICA DE NEWSLETTER (Formspree) ===== */
 document.addEventListener('DOMContentLoaded', () => {
