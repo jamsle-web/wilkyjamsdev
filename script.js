@@ -308,7 +308,14 @@ const translations = {
         "page.description.privacy": "Política de privacidad de Wilkyjams Dev.",
         "page.description.terms": "Términos de uso de Wilkyjams Dev.",
         "page.description.cookies": "Política de cookies de Wilkyjams Dev.",
-        "page.description.help": "Centro de ayuda de Wilkyjams Dev."
+        "page.description.help": "Centro de ayuda de Wilkyjams Dev.",
+        "services.catalog.eyebrow": "SERVICIOS DIGITALES · WILKYJAMS DEV",
+        "services.catalog.hero_prefix": "Soluciones digitales para",
+        "services.catalog.hero_highlight": "llevar tu marca más lejos.",
+        "services.catalog.hero_description": "Desde el desarrollo web hasta el diseño de marca, la creatividad visual y el marketing digital. Encuentra el servicio que necesitas y descubre cómo podemos ayudarte.",
+        "services.catalog.explore": "Explorar servicios",
+        "services.catalog.contact": "Cuéntanos tu proyecto",
+        "services.catalog.hero_note": "Soluciones personalizadas · Atención directa · Propuestas a medida",
     },
     en: {
         "nav.home": "Home",
