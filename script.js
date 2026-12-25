@@ -1327,3 +1327,40 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
     if (typeof window.applyContentOverrides === 'function') window.applyContentOverrides();
 });
+
+/* ===== SERVICES CATALOG — CATEGORY FILTERS ===== */
+document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('servicesGrid');
+    if (!grid) return;
+
+    const filters = document.querySelectorAll('.service-filter');
+    const cards = grid.querySelectorAll('.service-catalog-card');
+    const emptyState = document.getElementById('servicesNoResults');
+
+    filters.forEach(filter => {
+        filter.addEventListener('click', () => {
+            const selectedCategory = filter.dataset.filter;
+            let visibleCount = 0;
+
+            filters.forEach(button => {
+                const isActive = button === filter;
+                button.classList.toggle('is-active', isActive);
+                button.setAttribute('aria-pressed', String(isActive));
+            });
+
+            cards.forEach(card => {
+                const matches =
+                    selectedCategory === 'all' ||
+                    card.dataset.category === selectedCategory;
+
+                card.hidden = !matches;
+
+                if (matches) visibleCount++;
+            });
+
+            if (emptyState) {
+                emptyState.hidden = visibleCount > 0;
+            }
+        });
+    });
+});
