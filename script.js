@@ -1364,3 +1364,347 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+/* ===== SERVICES CATALOG — SERVICE DETAILS MODAL ===== */
+document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('servicesGrid');
+    const modal = document.getElementById('serviceModal');
+
+    if (!grid || !modal) return;
+
+    const modalImage = document.getElementById('serviceModalImage');
+    const modalCategory = document.getElementById('serviceModalCategory');
+    const modalTitle = document.getElementById('serviceModalTitle');
+    const modalDescription = document.getElementById('serviceModalDescription');
+    const modalAudience = document.getElementById('serviceModalAudience');
+    const modalIncludes = document.getElementById('serviceModalIncludes');
+    const modalDeliverables = document.getElementById('serviceModalDeliverables');
+    const modalWhatsApp = document.getElementById('serviceModalWhatsApp');
+
+    const closeButtons = modal.querySelectorAll('[data-close-service]');
+
+    const services = {
+        'landing-page': {
+            category: 'Desarrollo web',
+            title: 'Landing Pages',
+            description: 'Páginas de aterrizaje diseñadas para presentar una oferta, comunicar su valor y convertir visitantes en contactos o clientes potenciales.',
+            audience: 'Emprendedores, profesionales y empresas que necesitan promocionar un producto, servicio, evento o campaña específica.',
+            includes: [
+                'Diseño visual alineado con la identidad de tu marca.',
+                'Estructura estratégica de contenido y llamadas a la acción.',
+                'Diseño adaptable a móviles, tablets y ordenadores.',
+                'Formularios o enlaces de contacto según las necesidades.',
+                'Optimización básica de rendimiento y SEO on-page.'
+            ],
+            deliverables: 'Una landing page publicada o preparada para su implementación, con diseño responsive y los elementos acordados para presentar tu oferta.',
+            message: 'Hola, Wilkyjams Dev. Me interesa solicitar el servicio de Landing Page. Quisiera compartir los detalles de mi proyecto y conocer cómo podemos desarrollarlo.'
+        },
+
+        'corporate-website': {
+            category: 'Desarrollo web',
+            title: 'Sitios Web Corporativos',
+            description: 'Sitios web profesionales que presentan tu empresa, sus servicios, propuesta de valor y canales de contacto mediante una estructura clara y coherente.',
+            audience: 'Empresas, negocios, organizaciones y profesionales que necesitan una presencia digital institucional y confiable.',
+            includes: [
+                'Diseño visual personalizado para tu marca.',
+                'Secciones organizadas según las necesidades del negocio.',
+                'Diseño responsive para diferentes dispositivos.',
+                'Integración de formularios y canales de contacto.',
+                'Optimización básica de SEO y rendimiento.'
+            ],
+            deliverables: 'Un sitio web corporativo con las páginas y funcionalidades definidas durante la planificación del proyecto.',
+            message: 'Hola, Wilkyjams Dev. Estoy interesado/a en desarrollar un sitio web corporativo para mi empresa. Me gustaría conversar sobre la estructura, las funcionalidades y el alcance del proyecto.'
+        },
+
+        'custom-development': {
+            category: 'Desarrollo web',
+            title: 'Desarrollo Web a Medida',
+            description: 'Soluciones web personalizadas para proyectos que requieren funcionalidades, interfaces o flujos de trabajo específicos.',
+            audience: 'Negocios, emprendedores y equipos que necesitan algo más que una página web convencional.',
+            includes: [
+                'Análisis de necesidades y definición del alcance.',
+                'Desarrollo de interfaces y componentes personalizados.',
+                'Implementación de funcionalidades acordadas.',
+                'Diseño adaptable a distintos dispositivos.',
+                'Pruebas y revisión del funcionamiento.'
+            ],
+            deliverables: 'Una solución web desarrollada conforme a los requisitos y funcionalidades aprobados para el proyecto.',
+            message: 'Hola, Wilkyjams Dev. Me interesa el servicio de Desarrollo Web a Medida. Tengo una idea o necesidad específica y quisiera evaluar su viabilidad y alcance.'
+        },
+
+        'web-optimization': {
+            category: 'Rendimiento web',
+            title: 'Optimización y Rendimiento',
+            description: 'Mejoras técnicas y de experiencia de usuario para sitios existentes, enfocadas en velocidad, estabilidad, accesibilidad y adaptación móvil.',
+            audience: 'Propietarios de sitios web que necesitan mejorar su rendimiento o corregir problemas de experiencia y funcionamiento.',
+            includes: [
+                'Revisión inicial del estado del sitio.',
+                'Identificación de oportunidades de optimización.',
+                'Mejoras de carga y recursos cuando sea viable.',
+                'Revisión de experiencia móvil y estructura.',
+                'Comprobaciones posteriores a los ajustes.'
+            ],
+            deliverables: 'Un conjunto de mejoras aplicadas y una descripción de los ajustes realizados, según el alcance acordado.',
+            message: 'Hola, Wilkyjams Dev. Necesito optimizar un sitio web existente. Quisiera compartir su dirección y conocer qué mejoras podrían realizarse.'
+        },
+
+        'seo': {
+            category: 'SEO',
+            title: 'SEO Técnico y On-Page',
+            description: 'Organización y optimización de elementos internos de un sitio web para facilitar su comprensión, rastreo e indexación por los motores de búsqueda.',
+            audience: 'Empresas, profesionales y propietarios de sitios web que desean mejorar la base técnica y estructural de su presencia digital.',
+            includes: [
+                'Revisión de títulos y metadescripciones.',
+                'Organización de encabezados y contenido.',
+                'Revisión de enlaces internos.',
+                'Evaluación de aspectos técnicos básicos.',
+                'Recomendaciones de mejora on-page.'
+            ],
+            deliverables: 'Ajustes SEO internos y recomendaciones relacionadas con el alcance contratado. No se garantizan posiciones específicas en buscadores.',
+            message: 'Hola, Wilkyjams Dev. Me interesa el servicio de SEO Técnico y On-Page. Quisiera revisar las necesidades de mi sitio web y conocer las oportunidades de optimización.'
+        },
+
+        'logo-design': {
+            category: 'Diseño de marca',
+            title: 'Logotipos Profesionales',
+            description: 'Diseño de logotipos que representan la personalidad de una marca y proporcionan una base visual reconocible para su comunicación.',
+            audience: 'Emprendedores, negocios y proyectos que necesitan crear o renovar su logotipo.',
+            includes: [
+                'Exploración de referencias y dirección visual.',
+                'Desarrollo de una propuesta gráfica.',
+                'Selección de colores y tipografía.',
+                'Ajustes acordados durante la revisión.',
+                'Preparación de archivos finales.'
+            ],
+            deliverables: 'Archivos digitales del logotipo en los formatos y variantes definidos para el proyecto.',
+            message: 'Hola, Wilkyjams Dev. Me interesa solicitar un diseño de logotipo profesional. Quisiera compartir información sobre mi marca y su identidad visual.'
+        },
+
+        'brand-identity': {
+            category: 'Diseño de marca',
+            title: 'Identidad Visual de Marca',
+            description: 'Un sistema visual coherente que define cómo se presenta una marca mediante colores, tipografías, recursos gráficos y criterios de aplicación.',
+            audience: 'Marcas nuevas o negocios que necesitan establecer una identidad visual consistente y profesional.',
+            includes: [
+                'Definición de dirección visual.',
+                'Paleta cromática y combinaciones tipográficas.',
+                'Recursos gráficos complementarios.',
+                'Criterios básicos de aplicación de marca.',
+                'Organización de los elementos de identidad.'
+            ],
+            deliverables: 'Un conjunto de recursos visuales y lineamientos de identidad adaptados al alcance definido.',
+            message: 'Hola, Wilkyjams Dev. Quiero desarrollar una identidad visual para mi marca. Me gustaría conversar sobre su personalidad, estilo y necesidades de comunicación.'
+        },
+
+        'business-cards': {
+            category: 'Diseño gráfico',
+            title: 'Tarjetas de Presentación',
+            description: 'Diseño de tarjetas profesionales para comunicar información de contacto y reforzar la presentación visual de un negocio o profesional.',
+            audience: 'Emprendedores, empresas, profesionales independientes y representantes comerciales.',
+            includes: [
+                'Diseño frontal y posterior cuando corresponda.',
+                'Organización de datos de contacto.',
+                'Aplicación de identidad visual.',
+                'Preparación de composición para impresión.',
+                'Revisión de legibilidad y distribución.'
+            ],
+            deliverables: 'Diseño digital preparado para impresión, según las especificaciones acordadas.',
+            message: 'Hola, Wilkyjams Dev. Me interesa el diseño de tarjetas de presentación. Quisiera compartir los datos y la identidad visual que deseo utilizar.'
+        },
+
+        'flyers': {
+            category: 'Diseño gráfico',
+            title: 'Flyers y Publicidad',
+            description: 'Piezas gráficas para comunicar promociones, anuncios, eventos, lanzamientos y mensajes comerciales de manera visual y directa.',
+            audience: 'Negocios, marcas, organizadores de eventos y profesionales que necesitan material promocional.',
+            includes: [
+                'Composición visual adaptada al objetivo.',
+                'Jerarquía de textos e información.',
+                'Aplicación de colores y recursos de marca.',
+                'Adaptación al formato solicitado.',
+                'Preparación del archivo final.'
+            ],
+            deliverables: 'Piezas gráficas digitales en los formatos y dimensiones acordados para su publicación o impresión.',
+            message: 'Hola, Wilkyjams Dev. Quisiera solicitar un diseño de flyer o material publicitario. Me gustaría compartir el objetivo, contenido y formato que necesito.'
+        },
+
+        'social-design': {
+            category: 'Diseño para redes',
+            title: 'Diseño para Redes Sociales',
+            description: 'Recursos gráficos para mantener una comunicación visual consistente en perfiles y canales digitales.',
+            audience: 'Marcas, creadores, profesionales y negocios que desean mejorar la presentación de sus redes sociales.',
+            includes: [
+                'Diseño de publicaciones y piezas gráficas.',
+                'Diseño de historias y portadas según necesidad.',
+                'Aplicación de identidad visual.',
+                'Adaptación a formatos de plataformas.',
+                'Organización visual del contenido solicitado.'
+            ],
+            deliverables: 'Diseños digitales listos para publicar en los formatos y cantidades definidos para el proyecto.',
+            message: 'Hola, Wilkyjams Dev. Me interesa el servicio de Diseño para Redes Sociales. Quisiera conversar sobre mi marca, las plataformas y las piezas que necesito.'
+        },
+
+        'photo-editing': {
+            category: 'Creatividad visual',
+            title: 'Edición y Retoque Fotográfico',
+            description: 'Edición de fotografías para mejorar su presentación mediante ajustes de luz, color, composición y limpieza visual.',
+            audience: 'Profesionales, marcas, creadores y negocios que necesitan mejorar fotografías para uso personal o comercial.',
+            includes: [
+                'Ajustes de iluminación y color.',
+                'Correcciones visuales y retoques.',
+                'Limpieza de elementos cuando sea viable.',
+                'Mejoras de composición.',
+                'Exportación en el formato acordado.'
+            ],
+            deliverables: 'Fotografías editadas en los formatos y dimensiones definidos según el material original y el alcance del trabajo.',
+            message: 'Hola, Wilkyjams Dev. Me interesa el servicio de Edición y Retoque Fotográfico. Quisiera compartir las imágenes y explicar el resultado que busco.'
+        },
+
+        'ai-photo-kit': {
+            category: 'Creatividad con IA',
+            title: 'Kits Fotográficos con IA',
+            description: 'Creación de conjuntos de imágenes con herramientas de inteligencia artificial, siguiendo una dirección visual y un objetivo definidos.',
+            audience: 'Marcas, profesionales y creadores que necesitan recursos visuales conceptuales o creativos para sus proyectos.',
+            includes: [
+                'Definición de concepto y estilo visual.',
+                'Preparación de referencias e indicaciones.',
+                'Generación y selección de imágenes.',
+                'Ajustes visuales según el alcance.',
+                'Preparación de archivos finales.'
+            ],
+            deliverables: 'Una selección de imágenes generadas o transformadas mediante IA, conforme a las condiciones y el alcance acordados.',
+            message: 'Hola, Wilkyjams Dev. Me interesa solicitar un kit fotográfico con inteligencia artificial. Quisiera explicar el estilo, las referencias y el uso que tendrán las imágenes.'
+        },
+
+        'professional-cv': {
+            category: 'Documentos profesionales',
+            title: 'Currículum Profesional',
+            description: 'Diseño y organización de currículums para presentar experiencia, formación y competencias de forma clara y profesional.',
+            audience: 'Personas que buscan empleo, desean actualizar su CV o necesitan adaptar su presentación profesional a una oportunidad.',
+            includes: [
+                'Organización de información profesional.',
+                'Diseño visual limpio y legible.',
+                'Jerarquía clara de secciones.',
+                'Adaptación ATS cuando el formato lo permita.',
+                'Revisión de presentación y consistencia.'
+            ],
+            deliverables: 'Un currículum digital en los formatos acordados. La información y experiencia deben ser proporcionadas y verificadas por el cliente.',
+            message: 'Hola, Wilkyjams Dev. Me interesa el servicio de Currículum Profesional. Quisiera explicar mi situación y conocer cómo podemos mejorar la presentación de mi perfil.'
+        },
+
+        'presentations': {
+            category: 'Documentos profesionales',
+            title: 'Presentaciones Profesionales',
+            description: 'Diseño de presentaciones visuales para comunicar ideas, propuestas, proyectos e información empresarial con claridad.',
+            audience: 'Empresas, emprendedores, estudiantes y profesionales que necesitan presentar información de forma estructurada.',
+            includes: [
+                'Organización visual del contenido.',
+                'Diseño coherente de diapositivas.',
+                'Jerarquía tipográfica y visual.',
+                'Integración de gráficos e imágenes pertinentes.',
+                'Adaptación al propósito de la presentación.'
+            ],
+            deliverables: 'Una presentación digital en el formato acordado, con la cantidad y estructura de diapositivas definidas.',
+            message: 'Hola, Wilkyjams Dev. Quisiera solicitar una presentación profesional. Me gustaría compartir el contenido, el propósito y el formato que necesito.'
+        },
+
+        'digital-marketing': {
+            category: 'Marketing digital',
+            title: 'Estrategia de Marketing Digital',
+            description: 'Planificación de acciones digitales alineadas con los objetivos, el público y la propuesta de valor de un negocio.',
+            audience: 'Negocios y profesionales que desean organizar su presencia digital y definir una dirección de comunicación y marketing.',
+            includes: [
+                'Revisión de presencia digital actual.',
+                'Definición de objetivos y público.',
+                'Orientación de canales y comunicación.',
+                'Propuesta de acciones prioritarias.',
+                'Recomendaciones de seguimiento.'
+            ],
+            deliverables: 'Una propuesta estratégica documentada y recomendaciones acordes con el alcance definido. Los resultados comerciales no se garantizan.',
+            message: 'Hola, Wilkyjams Dev. Me interesa el servicio de Estrategia de Marketing Digital. Quisiera compartir los objetivos de mi negocio y conocer cómo podrían organizarse las acciones.'
+        },
+
+        'content-campaigns': {
+            category: 'Marketing digital',
+            title: 'Contenido y Campañas',
+            description: 'Planificación de contenido y recursos creativos para comunicar mensajes de marca y apoyar campañas digitales.',
+            audience: 'Negocios y marcas que necesitan organizar publicaciones, promociones o campañas de comunicación.',
+            includes: [
+                'Definición del objetivo de comunicación.',
+                'Organización de temas y conceptos.',
+                'Planificación de piezas de contenido.',
+                'Orientación de formatos y canales.',
+                'Preparación de recursos acordados.'
+            ],
+            deliverables: 'Un conjunto de materiales o una planificación de contenido según los canales, formatos y alcance acordados.',
+            message: 'Hola, Wilkyjams Dev. Me interesa el servicio de Contenido y Campañas. Quisiera explicar mi marca, los objetivos de comunicación y el tipo de contenido que necesito.'
+        }
+    };
+
+    let lastFocusedElement = null;
+
+    function openModal(serviceId, trigger) {
+        const service = services[serviceId];
+        if (!service) return;
+
+        const card = trigger.closest('.service-catalog-card');
+        const image = card?.querySelector('.service-card-image img');
+
+        modalImage.src = image?.src || '';
+        modalImage.alt = image?.alt || service.title;
+        modalCategory.textContent = service.category;
+        modalTitle.textContent = service.title;
+        modalDescription.textContent = service.description;
+        modalAudience.textContent = service.audience;
+        modalDeliverables.textContent = service.deliverables;
+
+        modalIncludes.replaceChildren();
+
+        service.includes.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            modalIncludes.appendChild(li);
+        });
+
+        const whatsappUrl = new URL('https://wa.me/18099995904');
+        whatsappUrl.searchParams.set('text', service.message);
+        modalWhatsApp.href = whatsappUrl.toString();
+
+        lastFocusedElement = trigger;
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        const closeButton = modal.querySelector('.service-modal-close');
+        closeButton?.focus();
+    }
+
+    function closeModal() {
+        if (!modal.classList.contains('is-open')) return;
+
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+
+        lastFocusedElement?.focus();
+        lastFocusedElement = null;
+    }
+
+    grid.addEventListener('click', event => {
+        const button = event.target.closest('.service-details-button');
+        if (!button) return;
+
+        openModal(button.dataset.serviceId, button);
+    });
+
+    closeButtons.forEach(button => {
+        button.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            closeModal();
+        }
+    });
+});
