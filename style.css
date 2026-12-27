@@ -2221,3 +2221,252 @@ footer { padding: 60px 0 30px; border-top: 1px solid var(--glass-border); text-a
         animation: none !important;
     }
 }
+
+/* =========================================================
+   WILKYJAMS DEV — ABOUT PROCESS / GLASS CARDS
+   Scope: #timeline-section
+   ========================================================= */
+
+#timeline-section {
+    position: relative;
+    min-height: auto;
+    padding: clamp(75px, 9vw, 115px) 0;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+#timeline-section::before {
+    content: "";
+    position: absolute;
+    width: 560px;
+    height: 560px;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+        circle,
+        rgba(35, 83, 71, 0.15),
+        rgba(35, 83, 71, 0.035) 48%,
+        transparent 72%
+    );
+    filter: blur(65px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Encabezado */
+
+#timeline-section .section-header {
+    position: relative;
+    z-index: 1;
+    margin-bottom: clamp(35px, 5vw, 55px);
+    text-align: center;
+}
+
+#timeline-section .section-header .label {
+    color: #8EB69B;
+}
+
+/* Grid de tarjetas */
+
+#timeline-section .timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* Elimina la línea vertical del timeline original */
+
+#timeline-section .timeline::before {
+    display: none;
+    content: none;
+}
+
+/* Tarjetas glass */
+
+#timeline-section .timeline-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 220px;
+    padding: 32px;
+    overflow: hidden;
+
+    border: 1px solid rgba(142, 182, 155, 0.17);
+    border-radius: 21px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.045),
+        rgba(35, 83, 71, 0.075) 55%,
+        rgba(255, 255, 255, 0.018)
+    );
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+    transition:
+        transform 350ms ease,
+        border-color 350ms ease,
+        background 350ms ease,
+        box-shadow 350ms ease;
+}
+
+/* Reflejo superior */
+
+#timeline-section .timeline-item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 55%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(218, 241, 222, 0.28),
+        transparent
+    );
+    pointer-events: none;
+}
+
+/* Elimina los círculos de la línea vertical */
+
+#timeline-section .timeline-item::before {
+    display: none;
+    content: none;
+}
+
+/* Número de etapa */
+
+#timeline-section .timeline-date {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-width: 48px;
+    height: 34px;
+    margin-bottom: 27px;
+    padding: 0 11px;
+
+    border: 1px solid rgba(142, 182, 155, 0.23);
+    border-radius: 9px;
+
+    background: rgba(35, 83, 71, 0.22);
+    color: #8EB69B;
+
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+/* Títulos */
+
+#timeline-section .timeline-item h4 {
+    margin: 0 0 12px;
+    color: #DAF1DE;
+
+    font-family: var(--font-display);
+    font-size: clamp(1.08rem, 2vw, 1.28rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.35;
+}
+
+/* Descripciones */
+
+#timeline-section .timeline-item p {
+    margin: 0;
+    color: rgba(218, 241, 222, 0.66);
+
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+/* Interacción */
+
+@media (hover: hover) and (pointer: fine) {
+    #timeline-section .timeline-item:hover {
+        transform: translateY(-6px);
+        border-color: rgba(142, 182, 155, 0.42);
+
+        background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.065),
+            rgba(35, 83, 71, 0.14)
+        );
+
+        box-shadow:
+            0 25px 55px rgba(0, 0, 0, 0.25),
+            0 0 28px rgba(35, 83, 71, 0.13),
+            inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+    #timeline-section .timeline {
+        gap: 16px;
+    }
+
+    #timeline-section .timeline-item {
+        min-height: 215px;
+        padding: 25px;
+    }
+}
+
+/* Móvil */
+
+@media (max-width: 560px) {
+    #timeline-section {
+        padding: 65px 0;
+    }
+
+    #timeline-section .timeline {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    #timeline-section .timeline-item {
+        min-height: auto;
+        padding: 25px 23px;
+        border-radius: 18px;
+    }
+
+    #timeline-section .timeline-date {
+        margin-bottom: 20px;
+    }
+
+    #timeline-section .timeline-item h4 {
+        font-size: 1.12rem;
+    }
+
+    #timeline-section .timeline-item p {
+        font-size: 0.88rem;
+    }
+}
+
+/* Movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+    #timeline-section .timeline-item {
+        transition: none !important;
+    }
+
+    #timeline-section .timeline-item:hover {
+        transform: none !important;
+    }
+}
