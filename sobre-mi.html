@@ -96,44 +96,184 @@
 
 
    
-    <!-- ===== QUIÉNES SOMOS ===== -->
-    <section id="bio">
-        <div class="container">
-            <div class="about-grid glass-panel">
 
-                <div class="about-text" data-aos="fade-right">
-                    <span class="label">QUIÉNES SOMOS</span>
+<!-- ===== QUIÉNES SOMOS ===== -->
+<section id="bio" class="about-page-section">
 
-                    <h3 data-i18n="aboutpage.bio_title">Un estudio digital independiente</h3>
+    <div class="container">
 
-                    <p data-i18n="aboutpage.bio1">
-                        Wilkyjams Dev es un estudio digital enfocado en crear y desarrollar soluciones para la presencia online de negocios y marcas. Nuestro trabajo abarca desarrollo web, diseño UI/UX y marketing digital.
-                    </p>
+        <div class="about-grid glass-panel about-layout">
 
-                    <p data-i18n="aboutpage.bio2">
-                        Cada proyecto parte de entender qué necesita el negocio y cómo debe funcionar su sitio web. Prestamos atención a la estructura, la navegación, la presentación del contenido y la experiencia en dispositivos móviles.
-                    </p>
+            <!-- BLOQUE INSTITUCIONAL -->
+            <div class="about-text" data-aos="fade-up">
 
-                    <p data-i18n="aboutpage.bio3">
-                        Trabajamos con un enfoque práctico: decisiones de diseño justificadas, desarrollo cuidado y comunicación clara durante el proceso. El objetivo es entregar un trabajo que tenga sentido para el negocio y sea útil para las personas que lo visitan.
-                    </p>
+                <span class="label">QUIÉNES SOMOS</span>
+
+                <h3 data-i18n="aboutpage.bio_title">
+                    Un estudio digital independiente
+                </h3>
+
+                <p data-i18n="aboutpage.bio1">
+                    Wilkyjams Dev es un estudio digital enfocado en crear y desarrollar soluciones para la presencia online de negocios y marcas. Nuestro trabajo abarca desarrollo web, diseño UI/UX y marketing digital.
+                </p>
+
+                <p data-i18n="aboutpage.bio2">
+                    Cada proyecto parte de entender qué necesita el negocio y cómo debe funcionar su sitio web. Prestamos atención a la estructura, la navegación, la presentación del contenido y la experiencia en dispositivos móviles.
+                </p>
+
+                <p data-i18n="aboutpage.bio3">
+                    Trabajamos con un enfoque práctico: decisiones de diseño justificadas, desarrollo cuidado y comunicación clara durante el proceso. El objetivo es entregar un trabajo que tenga sentido para el negocio y sea útil para las personas que lo visitan.
+                </p>
+
+            </div>
+
+            <!-- CARRUSEL FULL GLASS -->
+            <div class="about-showcase" data-aos="fade-up" data-aos-delay="150">
+
+                <div class="about-showcase-header">
+                    <div>
+                        <span class="label">NUESTRO UNIVERSO DIGITAL</span>
+                        <h4>Diseño, tecnología y creatividad.</h4>
+                    </div>
+
+                    <span class="about-showcase-counter">
+                        01 <span>/</span> 04
+                    </span>
                 </div>
 
-                <div class="hero-image" data-aos="fade-left">
-                    <div class="glass-avatar">
-                        <img
-                            src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=900&q=80&auto=format&fit=crop"
-                            alt="Entorno profesional de diseño de interfaces digitales"
-                            class="avatar-img"
-                            loading="lazy"
-                            decoding="async"
-                        >
+                <div class="about-carousel" data-about-carousel>
+
+                    <div class="about-carousel-track">
+
+                        <!-- 01: MANNY'S GRILL -->
+                        <article class="about-carousel-slide is-active"
+                                 data-carousel-slide>
+
+                            <img
+                                src="images/wilkyjams-mannys-grill.webp"
+                                alt="Proyecto web Manny's Grill"
+                                loading="eager"
+                                decoding="async"
+                            >
+
+                            <div class="about-carousel-caption">
+                                <span>01 / PROYECTOS WEB</span>
+                                <h3>Cada detalle cuenta en la experiencia digital</h3>
+                            </div>
+
+                        </article>
+
+                        <!-- 02: UI/UX DESIGN -->
+                        <article class="about-carousel-slide"
+                                 data-carousel-slide>
+
+                            <img
+                                src="images/wilkyjams-ui-ux-design.webp"
+                                alt="Diseño de interfaces UI/UX"
+                                loading="lazy"
+                                decoding="async"
+                            >
+
+                            <div class="about-carousel-caption">
+                                <span>02 / UI/UX DESIGN</span>
+                                <h3>Diseñamos experiencias intuitivas</h3>
+                            </div>
+
+                        </article>
+
+                        <!-- 03: WEB DEVELOPMENT -->
+                        <article class="about-carousel-slide"
+                                 data-carousel-slide>
+
+                            <img
+                                src="images/wilkyjams-web-development.webp"
+                                alt="Desarrollo web profesional"
+                                loading="lazy"
+                                decoding="async"
+                            >
+
+                            <div class="about-carousel-caption">
+                                <span>03 / DESARROLLO WEB</span>
+                                <h3>Tecnología que impulsa negocios</h3>
+                            </div>
+
+                        </article>
+
+                        <!-- 04: DIGITAL MARKETING -->
+                        <article class="about-carousel-slide"
+                                 data-carousel-slide>
+
+                            <img
+                                src="images/wilkyjams-digital-marketing.webp"
+                                alt="Marketing digital y estrategia de marca"
+                                loading="lazy"
+                                decoding="async"
+                            >
+
+                            <div class="about-carousel-caption">
+                                <span>04 / MARKETING DIGITAL</span>
+                                <h3>Estrategia que conecta marcas</h3>
+                            </div>
+
+                        </article>
+
                     </div>
+
+                    <!-- CONTROLES -->
+                    <div class="about-carousel-controls">
+
+                        <div class="about-carousel-indicators"
+                             aria-label="Seleccionar imagen">
+
+                            <button type="button"
+                                    class="is-active"
+                                    data-carousel-indicator="0"
+                                    aria-label="Mostrar imagen 1"
+                                    aria-current="true"></button>
+
+                            <button type="button"
+                                    data-carousel-indicator="1"
+                                    aria-label="Mostrar imagen 2"></button>
+
+                            <button type="button"
+                                    data-carousel-indicator="2"
+                                    aria-label="Mostrar imagen 3"></button>
+
+                            <button type="button"
+                                    data-carousel-indicator="3"
+                                    aria-label="Mostrar imagen 4"></button>
+
+                        </div>
+
+                        <div class="about-carousel-arrows">
+
+                            <button type="button"
+                                    data-carousel-prev
+                                    aria-label="Imagen anterior">
+                                <i class="fas fa-arrow-left"
+                                   aria-hidden="true"></i>
+                            </button>
+
+                            <button type="button"
+                                    data-carousel-next
+                                    aria-label="Imagen siguiente">
+                                <i class="fas fa-arrow-right"
+                                   aria-hidden="true"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
+
         </div>
-    </section>
+
+    </div>
+
+</section>
 
 
    
