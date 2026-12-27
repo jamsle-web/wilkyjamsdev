@@ -2519,3 +2519,257 @@ footer { padding: 60px 0 30px; border-top: 1px solid var(--glass-border); text-a
         box-shadow: 0 0 14px rgba(46, 180, 112, 0.08);
     }
 }
+
+/* =========================================================
+   WILKYJAMS DEV — FOOTER PREMIUM EMERALD GLASS
+   ========================================================= */
+
+.footer-glass {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 75px 0 28px;
+    background:
+        radial-gradient(ellipse at 85% 5%,
+            rgba(46, 180, 112, 0.19), transparent 42%),
+        radial-gradient(ellipse at 10% 85%,
+            rgba(35, 83, 71, 0.20), transparent 45%),
+        #050706;
+    border-top: 1px solid rgba(142, 182, 155, 0.16);
+    text-align: left;
+}
+
+/* Iluminación ambiental en movimiento */
+.footer-glass::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 65%;
+    height: 240px;
+    top: -130px;
+    right: -10%;
+    background: radial-gradient(
+        ellipse,
+        rgba(50, 213, 131, 0.20),
+        rgba(23, 75, 53, 0.08) 45%,
+        transparent 72%
+    );
+    filter: blur(35px);
+    pointer-events: none;
+    animation: footerAmbientGlow 18s ease-in-out infinite alternate;
+}
+
+.footer-glass .container {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes footerAmbientGlow {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.65;
+    }
+    to {
+        transform: translate3d(-12%, 35px, 0) scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* Distribución de las cuatro tarjetas */
+.footer-glass .footer-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr 1.2fr;
+    gap: 18px;
+    align-items: stretch;
+    margin-bottom: 42px;
+    text-align: left;
+}
+
+/* Superficie de cristal */
+.footer-glass .footer-glass-card {
+    min-width: 0;
+    padding: 27px 23px;
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(23, 55, 40, 0.48),
+        rgba(10, 19, 14, 0.72)
+    );
+    border: 1px solid rgba(142, 182, 155, 0.17);
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.footer-glass .footer-glass-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(50, 213, 131, 0.32);
+    background: linear-gradient(
+        145deg,
+        rgba(23, 75, 53, 0.52),
+        rgba(10, 19, 14, 0.78)
+    );
+    box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.30),
+        0 0 28px rgba(50, 213, 131, 0.055);
+}
+
+/* Identidad */
+.footer-glass .footer-brand .glass-logo {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #B7F7D0, #32D583);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.footer-glass .footer-brand p {
+    max-width: 290px;
+    color: #AFC2B6;
+    font-size: 0.91rem;
+    line-height: 1.8;
+}
+
+/* Encabezados */
+.footer-glass .footer-column h5 {
+    margin-bottom: 20px;
+    color: #DAF1DE;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.footer-glass .footer-column ul {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* Enlaces individuales */
+.footer-glass .footer-column ul a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 9px 11px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+    color: #AFC2B6;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    transition: all 0.25s ease;
+}
+
+.footer-glass .footer-column ul a:hover {
+    color: #DAF1DE;
+    background: rgba(50, 213, 131, 0.085);
+    border-color: rgba(50, 213, 131, 0.17);
+    transform: translateX(3px);
+}
+
+.footer-glass .footer-column ul a > i {
+    flex-shrink: 0;
+    color: #8EB69B;
+}
+
+/* WhatsApp oficial */
+.footer-glass .footer-column ul a.footer-whatsapp-link {
+    margin-top: 5px;
+    justify-content: center;
+    padding: 12px 14px;
+    background: rgba(37, 211, 102, 0.12);
+    border: 1px solid rgba(37, 211, 102, 0.30);
+    color: #B7F7D0;
+    font-weight: 700;
+}
+
+.footer-glass .footer-whatsapp-link > i:first-child {
+    color: #25D366;
+    font-size: 1.2rem;
+}
+
+.footer-glass .footer-whatsapp-link:hover {
+    background: rgba(37, 211, 102, 0.20);
+    border-color: rgba(37, 211, 102, 0.55);
+    box-shadow: 0 0 22px rgba(37, 211, 102, 0.10);
+}
+
+.footer-glass .footer-whatsapp-arrow {
+    margin-left: auto;
+    font-size: 0.75rem;
+}
+
+/* Copyright */
+.footer-glass .footer-bottom {
+    padding-top: 23px;
+    border-top: 1px solid rgba(142, 182, 155, 0.13);
+    text-align: center;
+}
+
+.footer-glass .footer-bottom p {
+    color: #84978C;
+    font-size: 0.82rem;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .footer-glass .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Móvil */
+@media (max-width: 560px) {
+    .footer-glass {
+        padding: 55px 0 24px;
+    }
+
+    .footer-glass .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        margin-bottom: 30px;
+    }
+
+    .footer-glass .footer-glass-card {
+        padding: 23px 20px;
+        border-radius: 17px;
+    }
+
+    .footer-glass .footer-brand p {
+        max-width: 100%;
+    }
+
+    .footer-glass .footer-column h5 {
+        margin-bottom: 14px;
+    }
+}
+
+/* Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .footer-glass::before {
+        animation: none;
+    }
+
+    .footer-glass .footer-glass-card,
+    .footer-glass .footer-column ul a {
+        transition: none;
+    }
+
+    .footer-glass .footer-glass-card:hover,
+    .footer-glass .footer-column ul a:hover {
+        transform: none;
+    }
+}
