@@ -2773,3 +2773,16 @@ footer { padding: 60px 0 30px; border-top: 1px solid var(--glass-border); text-a
         transform: none;
     }
 }
+/* Footer: un poco más de espacio para Contacto */
+.footer-glass .footer-grid {
+    grid-template-columns: 1.25fr 0.95fr 0.95fr 1.45fr;
+}
+
+.footer-glass .footer-column:last-child {
+    min-width: 0;
+}
+
+.footer-glass .footer-column:last-child ul a {
+    white-space: nowrap;
+    font-size: 0.82rem;
+}
