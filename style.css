@@ -2470,3 +2470,52 @@ footer { padding: 60px 0 30px; border-top: 1px solid var(--glass-border); text-a
         transform: none !important;
     }
 }
+/* ===== FAQ — GLASS EMERALD COLORS ===== */
+
+/* Preguntas cerradas */
+#faq .faq-item {
+    background: rgba(35, 83, 71, 0.12);
+    border: 1px solid rgba(142, 182, 155, 0.20);
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* Texto de las preguntas */
+#faq .faq-question {
+    color: #DAF1DE;
+}
+
+/* Iconos */
+#faq .faq-question i {
+    color: #A4E9B7;
+    transition: color 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+#faq .faq-item:hover {
+    background: rgba(35, 83, 71, 0.22);
+    border-color: rgba(142, 182, 155, 0.38);
+}
+
+/* Pregunta abierta */
+#faq .faq-item.open {
+    background: rgba(35, 83, 71, 0.30);
+    border-color: rgba(142, 182, 155, 0.48);
+    box-shadow: 0 0 22px rgba(46, 180, 112, 0.10);
+}
+
+/* Respuesta */
+#faq .faq-answer p {
+    color: #C5D8CE;
+}
+
+/* Icono de pregunta abierta */
+#faq .faq-item.open .faq-question i {
+    color: #A4E9B7;
+}
+
+/* Adaptación móvil */
+@media (max-width: 768px) {
+    #faq .faq-item.open {
+        box-shadow: 0 0 14px rgba(46, 180, 112, 0.08);
+    }
+}
