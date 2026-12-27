@@ -1780,3 +1780,156 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+/* =========================================================
+   WILKYJAMS DEV — ABOUT GLASS CAROUSEL
+   Navigation · Indicators · Touch gestures
+   ========================================================= */
+
+(() => {
+    'use strict';
+
+    const initAboutCarousel = () => {
+        const carousel = document.querySelector('[data-about-carousel]');
+
+        if (!carousel || carousel.dataset.initialized === 'true') {
+            return;
+        }
+
+        const slides = Array.from(
+            carousel.querySelectorAll('[data-carousel-slide]')
+        );
+
+        const indicators = Array.from(
+            carousel.querySelectorAll('[data-carousel-indicator]')
+        );
+
+        const prevButton = carousel.querySelector('[data-carousel-prev]');
+        const nextButton = carousel.querySelector('[data-carousel-next]');
+        const counter = document.querySelector(
+            '#bio .about-showcase-counter'
+        );
+
+        if (!slides.length) return;
+
+        carousel.dataset.initialized = 'true';
+
+        let currentIndex = Math.max(
+            0,
+            slides.findIndex(slide => slide.classList.contains('is-active'))
+        );
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        const totalSlides = slides.length;
+
+        const updateCarousel = (index) => {
+            currentIndex = (index + totalSlides) % totalSlides;
+
+            slides.forEach((slide, i) => {
+                const isActive = i === currentIndex;
+
+                slide.classList.toggle('is-active', isActive);
+                slide.setAttribute('aria-hidden', String(!isActive));
+            });
+
+            indicators.forEach((indicator, i) => {
+                const isActive = i === currentIndex;
+
+                indicator.classList.toggle('is-active', isActive);
+
+                if (isActive) {
+                    indicator.setAttribute('aria-current', 'true');
+                } else {
+                    indicator.removeAttribute('aria-current');
+                }
+            });
+
+            if (counter) {
+                counter.innerHTML = '';
+
+                const current = document.createTextNode(
+                    String(currentIndex + 1).padStart(2, '0') + ' '
+                );
+
+                const separator = document.createElement('span');
+                separator.textContent = '/';
+
+                const total = document.createTextNode(
+                    ' ' + String(totalSlides).padStart(2, '0')
+                );
+
+                counter.append(current, separator, total);
+            }
+        };
+
+        const goNext = () => {
+            updateCarousel(currentIndex + 1);
+        };
+
+        const goPrev = () => {
+            updateCarousel(currentIndex - 1);
+        };
+
+        if (nextButton) {
+            nextButton.addEventListener('click', goNext);
+        }
+
+        if (prevButton) {
+            prevButton.addEventListener('click', goPrev);
+        }
+
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                updateCarousel(index);
+            });
+        });
+
+        /* TOUCH / SWIPE */
+
+        carousel.addEventListener('touchstart', (event) => {
+            touchStartX = event.changedTouches[0].screenX;
+        }, { passive: true });
+
+        carousel.addEventListener('touchend', (event) => {
+            touchEndX = event.changedTouches[0].screenX;
+
+            const difference = touchStartX - touchEndX;
+
+            if (Math.abs(difference) < 50) return;
+
+            if (difference > 0) {
+                goNext();
+            } else {
+                goPrev();
+            }
+        }, { passive: true });
+
+        /* KEYBOARD NAVIGATION */
+
+        carousel.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                goNext();
+            }
+
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                goPrev();
+            }
+        });
+
+        updateCarousel(currentIndex);
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            initAboutCarousel,
+            { once: true }
+        );
+    } else {
+        initAboutCarousel();
+    }
+})();
